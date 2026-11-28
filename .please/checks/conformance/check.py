@@ -1,4 +1,4 @@
-"""Run the standard's schemas against the conformance examples and check requirement citations."""
+"""Run the specification's schemas against the conformance examples and check requirement citations."""
 
 import json
 import re
@@ -137,7 +137,7 @@ def main():
     root = Path(".")
     errors, cited = [], set()
     try:
-        examples = check_examples(root, Schemas(root / "standard"), errors, cited)
+        examples = check_examples(root, Schemas(root / "spec"), errors, cited)
         requirements = check_citations(root, cited, errors)
     except FileNotFoundError as error:
         print(f"ERROR: missing file or tool: {error.filename}", file=sys.stderr)

@@ -1,8 +1,8 @@
 # Working on Why
 
 - Write documentation in English. Keep the governance configuration compatible with the published Please Behave governor pinned in `mise.toml`.
-- [`standard/`](standard/README.md) is the Why standard: the artifact schemas and the reference and repository declaration rules. [`why/`](why/README.md) holds the requirements and decisions of the standard itself, and `examples/` the conformance examples that verify them.
-- A change to a schema or a rule updates the standard text, the requirements and the examples together.
+- [`spec/`](spec/README.md) is the Why specification: the artifact schemas and the reference and repository declaration rules. [`why/`](why/README.md) holds the requirements and decisions of the specification itself, and `examples/` the conformance examples that verify them.
+- A change to a schema or a rule updates the specification text, the requirements and the examples together.
 
 ## Validation
 

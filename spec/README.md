@@ -1,4 +1,4 @@
-# Why standard
+# Why specification
 
 A repository keeps its Why in `why/`. The artifacts record agreed requirements, decisions, implementation responsibilities and interfaces. Each schema uses JSON Schema Draft 2020-12 and applies to the data parsed from the corresponding YAML file. Keep the schema files together so their relative references resolve.
 

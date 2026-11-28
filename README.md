@@ -1,6 +1,10 @@
 # Why
 
-Why is a documentation approach that puts the reasons first. The name is an acronym with a pun: **W** is for What, **H** is for How and **Y** is for Why, and the English word "why" is pronounced like the letter Y.
+**What and how are in the code. Y is not.**
+
+Why keeps the reasons next to the code: requirements, decisions and components as structured files in the repository, for people and coding agents alike.
+
+The name is an acronym with a pun: **W** is for What, **H** is for How and **Y** is for Why, and the English word "why" is pronounced like the letter Y.
 
 ## Approach
 
@@ -17,4 +21,4 @@ Why describes the present state and the agreed specification. Keep future propos
 
 ## Layout
 
-The [Why standard](standard/README.md) defines the artifact schemas, the cross-repository references and the repository declaration. A repository keeps its Why in a `why/` folder. The [Why of the standard](why/README.md) records what the standard guarantees, and the [conformance examples](examples) show valid and invalid artifacts of every kind.
+The [Why specification](spec/README.md) defines the artifact schemas, the cross-repository references and the repository declaration. A repository keeps its Why in a `why/` folder. The [Why of the specification](why/README.md) records what the specification guarantees, and the [conformance examples](examples) show valid and invalid artifacts of every kind.

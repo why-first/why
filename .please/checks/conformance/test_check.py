@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 CHECK = Path(__file__).with_name("check.py").resolve()
-STANDARD = CHECK.parents[3] / "standard"
+STANDARD = CHECK.parents[3] / "spec"
 REQUIREMENT = "id: REQ-0001\nname: Name\ndescription: A condition.\nrationale: A reason.\n"
 
 
@@ -17,7 +17,7 @@ class ConformanceTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        shutil.copytree(STANDARD, self.root / "standard")
+        shutil.copytree(STANDARD, self.root / "spec")
 
     def write(self, relative, text):
         path = self.root / relative
@@ -70,7 +70,7 @@ class ConformanceTest(unittest.TestCase):
         self.assertEqual(self.run_check().returncode, 2)
 
     def test_unsupported_schema_keyword_is_an_error(self):
-        schema = self.root / "standard" / "requirement.schema.json"
+        schema = self.root / "spec" / "requirement.schema.json"
         schema.write_text(schema.read_text(encoding="utf-8").replace('"minLength": 1', '"maxLength": 5', 1), encoding="utf-8")
         self.write("examples/valid/requirement/ok.yaml", REQUIREMENT)
         self.assertEqual(self.run_check().returncode, 2)
