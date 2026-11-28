@@ -1,0 +1,5 @@
+id: REQ-0007
+name: ID Format
+description: >-
+  An artifact ID consists of its kind prefix REQ, DEC, COMP, API or CON, a hyphen and four decimal digits.
+rationale: A uniform format lets tools and people recognize IDs in any text.

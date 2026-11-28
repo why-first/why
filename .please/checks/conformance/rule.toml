@@ -1,0 +1,10 @@
+id = "conformance"
+version = "1.0"
+name = "Conformance examples"
+description = "The schemas accept every valid example and reject every invalid one, and every active requirement is cited by an example or exempted"
+enabled = true
+run_at = ["pre-commit", "pre-push", "check"]
+
+[check]
+command = "python3 @rule/check.py"
+timeout_seconds = 60

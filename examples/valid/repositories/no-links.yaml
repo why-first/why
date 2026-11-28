@@ -1,0 +1,5 @@
+# verifies: REQ-0011
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []

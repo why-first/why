@@ -1,0 +1,5 @@
+id: REQ-0004
+name: Decision Shape
+description: >-
+  A decision has an id, a name, a context, a decision and a rationale, all non-empty, and no other properties than those the schema defines.
+rationale: A decision is useful later only when it records the circumstances and the reason with the choice.

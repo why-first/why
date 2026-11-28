@@ -1,0 +1,12 @@
+purpose: Run the Python tests of all local rules as one suite.
+problem: A broken local rule could go unnoticed and report wrong verdicts.
+value: Defects in the rules are found before the push, and new tests are picked up without configuration.
+conditions:
+  - statement: Every test_*.py file in each local rule directory is discovered and passes.
+    rationale: Tests live beside the code they test, and one suite avoids a rule per directory.
+success_criteria:
+  - A failing test fails the rule.
+  - A crash of the runner is an ERROR.
+out_of_scope:
+  - description: Selecting individual tests.
+placement: Local, because it knows the directory layout of this repository only.

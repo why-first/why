@@ -1,0 +1,7 @@
+id: REQ-0012
+name: Alias Uniqueness
+description: >-
+  Each alias is unique across the repository entry and the linked entries of one declaration, and denotes the same repository in every declaration of a group.
+rationale: One alias for two repositories, or two aliases for one, would make a qualified reference ambiguous.
+test_exemption: >-
+  Uniqueness across entries and agreement between declarations are checked by the why-links rule of the Why ruleset, and no example can show it.

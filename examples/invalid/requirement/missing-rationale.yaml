@@ -1,0 +1,5 @@
+# verifies: REQ-0003
+# expect: missing rationale
+id: REQ-0001
+name: Accessible Navigation
+description: Every page must be reachable using a keyboard.

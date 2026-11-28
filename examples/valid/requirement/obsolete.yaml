@@ -1,0 +1,6 @@
+# verifies: REQ-0014
+id: REQ-0001
+name: Legacy Export
+description: The product exports data as XML.
+rationale: Early integrations consumed XML.
+obsolete: true

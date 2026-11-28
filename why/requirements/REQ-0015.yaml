@@ -1,0 +1,5 @@
+id: REQ-0015
+name: Supersession
+description: >-
+  A decision that replaces earlier decisions lists them in supersedes, which holds at least one entry, and the earlier decisions remain unchanged.
+rationale: History stays traceable while the current decision is clear.

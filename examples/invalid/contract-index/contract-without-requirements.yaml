@@ -1,0 +1,10 @@
+# verifies: REQ-0006
+# expect: requires at least 1 entries
+id: API-0001
+name: Search API
+version: 0
+contracts:
+- id: CON-0001
+  name: Query
+  document: query.md
+  requirements: []

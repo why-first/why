@@ -1,0 +1,12 @@
+# verifies: REQ-0005
+# expect: missing must_not
+id: COMP-0001
+name: Index Maintenance
+purpose: Keeps the search index synchronized with source records.
+scope:
+- Updates the index when a source record changes.
+out_of_scope:
+- description: Ranking search results.
+files:
+- src/index.rs
+depends_on: []

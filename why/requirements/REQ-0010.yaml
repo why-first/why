@@ -1,0 +1,7 @@
+id: REQ-0010
+name: Reference Resolution
+description: >-
+  An unqualified reference denotes an artifact of the repository containing it, a qualified reference needs its alias in the linked list of the repository declaration, and every reference resolves to an existing artifact.
+rationale: A dangling reference breaks the chain from requirement to decision to component.
+test_exemption: >-
+  Resolving needs the other artifacts of the repository or of a linked one; the why-artifacts and why-links rules of the Why ruleset check it.

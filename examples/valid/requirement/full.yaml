@@ -1,0 +1,10 @@
+# verifies: REQ-0002, REQ-0003, REQ-0009
+id: REQ-0001
+name: Accessible Navigation
+description: Every page must be reachable using a keyboard.
+rationale: People who navigate with a keyboard need access to every page.
+area: accessibility
+decisions:
+- DEC-0001
+- shared:DEC-0004
+test_exemption: Verified by the accessibility audit of each release.

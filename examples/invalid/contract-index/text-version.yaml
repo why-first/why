@@ -1,0 +1,11 @@
+# verifies: REQ-0006
+# expect: expected integer
+id: API-0001
+name: Search API
+version: v1
+contracts:
+- id: CON-0001
+  name: Query
+  document: query.md
+  requirements:
+  - REQ-0001

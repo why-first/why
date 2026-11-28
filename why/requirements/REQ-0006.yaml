@@ -1,0 +1,5 @@
+id: REQ-0006
+name: Contract Index Shape
+description: >-
+  A contract index has an API id, a name, a non-negative integer compatibility version and at least one contract, and each contract has a CON id, a name, a document and at least one requirement it specifies.
+rationale: An interface boundary must name its version and say which requirements each contract realizes.

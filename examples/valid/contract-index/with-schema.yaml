@@ -1,0 +1,12 @@
+# verifies: REQ-0006
+id: API-0002
+name: Index API
+version: 1
+contracts:
+- id: CON-0002
+  name: Update
+  document: docs/update.md
+  schema: schemas/update.schema.json
+  requirements:
+  - REQ-0001
+  - shared:REQ-0010

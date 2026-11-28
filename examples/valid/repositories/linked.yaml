@@ -1,0 +1,7 @@
+# verifies: REQ-0002, REQ-0011
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked:
+- alias: shared
+  source: github:example-org/shared-material

@@ -1,0 +1,7 @@
+id: REQ-0001
+name: Artifact Locations
+description: >-
+  A repository keeps requirements in why/requirements/REQ-NNNN.yaml, decisions in why/decisions/DEC-NNNN.yaml, components in why/components/COMP-NNNN.yaml and each contract index in why/contracts/<interface>/api.yaml.
+rationale: Tools and readers find every artifact of a repository at a predictable place.
+test_exemption: >-
+  Depends on the file layout of a repository, which no single example can show; the why-artifacts rule of the Why ruleset checks it in each repository.

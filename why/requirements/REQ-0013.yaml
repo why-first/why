@@ -1,0 +1,7 @@
+id: REQ-0013
+name: Checkout Identification
+description: >-
+  A checkout is identified by comparing the host, owner and name of its origin remote case-insensitively with the declared source, ignoring the transport, the SSH user and a trailing .git, and not by the folder name.
+rationale: A renamed or differently placed folder must not break resolution of linked repositories.
+test_exemption: >-
+  Needs a local Git remote configuration, which a conformance example cannot hold.

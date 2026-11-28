@@ -1,0 +1,18 @@
+purpose: Keep the Why standard verifiable by running its schemas against examples of conforming and violating artifacts.
+problem: A schema change can silently accept artifacts it should reject or reject ones it should accept, and requirements about the format have no evidence.
+value: The examples show implementers what the standard allows and forbids, and every shape requirement points to an example that proves it.
+conditions:
+  - statement: Every file in examples/valid/<kind> conforms to the schema of its kind.
+    rationale: A valid example that fails shows that the schema or the example is wrong.
+  - statement: Every file in examples/invalid/<kind> violates the schema of its kind and the first expect comment appears in a reported violation.
+    rationale: An invalid example must fail for the stated reason and not for another one.
+  - statement: Every active requirement is cited by an example through a verifies comment or carries a test_exemption, and every cited requirement exists.
+    rationale: Evidence stays traceable in both directions.
+success_criteria:
+  - An accepted invalid example, a rejected valid example, an uncited requirement without exemption and a citation of an unknown requirement fail.
+  - A missing tool or unparsable YAML is an ERROR.
+out_of_scope:
+  - description: Rules that span several files, such as unique IDs, file names, resolving references and file ownership.
+limitations:
+  - The validator evaluates only the keywords the schemas use and reports any other keyword as an ERROR.
+placement: Local, because it verifies the standard itself and knows its layout.

@@ -1,0 +1,5 @@
+id: REQ-0009
+name: Reference Syntax
+description: >-
+  A reference to an artifact is its ID, optionally prefixed by the alias of a linked repository and a colon, an alias consists of lowercase ASCII letters, digits and hyphens and starts with a letter, and a field accepts only references to the kind of artifact it expects.
+rationale: An unambiguous syntax tells a reader and a tool which repository and which kind of artifact is meant.

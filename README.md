@@ -17,4 +17,4 @@ Why describes the present state and the agreed specification. Keep future propos
 
 ## Layout
 
-The [Why standard](standard/README.md) defines the artifact schemas, the cross-repository references and the repository declaration. A repository keeps its Why in a `why/` folder.
+The [Why standard](standard/README.md) defines the artifact schemas, the cross-repository references and the repository declaration. A repository keeps its Why in a `why/` folder. The [Why of the standard](why/README.md) records what the standard guarantees, and the [conformance examples](examples) show valid and invalid artifacts of every kind.

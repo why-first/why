@@ -1,0 +1,7 @@
+id: REQ-0016
+name: Component File Ownership
+description: >-
+  A component lists its files as paths relative to the repository root without absolute or parent segments, and each implementation file covered by the component map belongs to exactly one component.
+rationale: Every file has one clear owner, and a path means the same everywhere.
+test_exemption: >-
+  Ownership of every implementation file needs the repository's source tree; the why-components ruleset checks it where code exists.

@@ -1,0 +1,7 @@
+id: REQ-0017
+name: Component Dependencies
+description: >-
+  The depends_on list of a component equals the components whose code it uses according to the source files.
+rationale: A dependency list that differs from the code misleads every reader.
+test_exemption: >-
+  Needs the source code of a repository; the why-components ruleset checks it where code exists.

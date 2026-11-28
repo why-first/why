@@ -1,0 +1,6 @@
+# verifies: REQ-0002, REQ-0004
+id: DEC-0001
+name: Semantic Versions
+context: Plain integers did not express the kind of change.
+decision: Interfaces use semantic versions.
+rationale: The version number states whether a change is breaking.

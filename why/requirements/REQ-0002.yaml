@@ -1,0 +1,5 @@
+id: REQ-0002
+name: Schema per Artifact Kind
+description: >-
+  Each artifact kind and the repository declaration has a JSON Schema Draft 2020-12 that applies to the data parsed from its YAML file, and the schema files stay together so their relative references resolve.
+rationale: One machine-readable definition per kind lets independent tools validate the same way.

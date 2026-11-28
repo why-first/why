@@ -1,0 +1,13 @@
+# verifies: REQ-0005
+# expect: requires at least 1 entries
+id: COMP-0001
+name: Index Maintenance
+purpose: Keeps the search index synchronized with source records.
+scope:
+- Updates the index when a source record changes.
+out_of_scope:
+- description: Ranking search results.
+must_not:
+- Delete source records.
+files: []
+depends_on: []

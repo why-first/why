@@ -1,0 +1,7 @@
+id: REQ-0008
+name: Permanent Unique IDs
+description: >-
+  An ID is unique within its repository, is never reused, and for requirements, decisions and components equals the file name.
+rationale: References stay valid for the life of the repository only if an ID always denotes the same artifact.
+test_exemption: >-
+  Uniqueness and file names span several files and reuse spans the history; the why-artifacts rule of the Why ruleset checks them in each repository.

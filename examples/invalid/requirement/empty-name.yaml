@@ -1,0 +1,6 @@
+# verifies: REQ-0003
+# expect: must not be empty
+id: REQ-0001
+name: ''
+description: Every page must be reachable using a keyboard.
+rationale: People who navigate with a keyboard need access to every page.

@@ -1,0 +1,9 @@
+# verifies: REQ-0009
+# expect: entries must be unique
+id: REQ-0001
+name: Accessible Navigation
+description: Every page must be reachable using a keyboard.
+rationale: People who navigate with a keyboard need access to every page.
+decisions:
+- DEC-0001
+- DEC-0001

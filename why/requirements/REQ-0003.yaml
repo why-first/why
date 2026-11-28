@@ -1,0 +1,5 @@
+id: REQ-0003
+name: Requirement Shape
+description: >-
+  A requirement has an id, a name, a description and a rationale, all non-empty, and no other properties than those the schema defines.
+rationale: A requirement states one condition and why it matters, and a closed shape keeps tools from guessing.

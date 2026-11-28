@@ -1,0 +1,5 @@
+id: REQ-0014
+name: Historical Requirements and Exemptions
+description: >-
+  A requirement marks itself historical with obsolete set to true and never to false, and a test_exemption is a non-empty statement why no automated test cites it.
+rationale: Retained history stays visible without binding, and an exemption must say why it exists.

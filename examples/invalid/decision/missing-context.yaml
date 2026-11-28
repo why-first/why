@@ -1,0 +1,6 @@
+# verifies: REQ-0004
+# expect: missing context
+id: DEC-0001
+name: Versioned Interfaces
+decision: Every interface carries a compatibility version.
+rationale: Consumers can tell compatible changes from breaking ones.
