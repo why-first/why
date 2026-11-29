@@ -4,3 +4,6 @@ repository:
 linked: []
 tests:
   - examples/**
+docs:
+  - README.md
+  - spec/README.md
