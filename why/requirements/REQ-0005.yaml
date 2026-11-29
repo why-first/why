@@ -1,5 +1,5 @@
 id: REQ-0005
 name: Component Shape
 description: >-
-  A component has an id, a name, a purpose, a non-empty scope, out_of_scope, must_not and files, and a depends_on list.
+  A component has an id, a name, a purpose, a non-empty scope, out_of_scope, must_not and files, and a depends_on list. Each file is a path relative to the repository root without absolute or parent segments.
 rationale: Explicit boundaries and file lists make clear what a component owns and what it must leave alone.

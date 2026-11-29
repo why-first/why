@@ -37,7 +37,7 @@ target = "LICENSE"
 [[imports]]
 git = "https://github.com/christianpflugradt/repository-catalog.git"
 path = "rulesets/why"
-ref = "eeda3e8ee070b9822b2a2938b7f27c6284ac3703"
+ref = "67cd9a2094377972b84b77da2fe6868f02710450"
 
 [[adapter_imports]]
 id = "gemini-flash-lite"

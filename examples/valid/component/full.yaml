@@ -1,4 +1,4 @@
-# @verifies REQ-0005, REQ-0009, REQ-0016
+# @verifies REQ-0005, REQ-0009
 id: COMP-0002
 name: Index Maintenance
 purpose: Keeps the search index synchronized with source records.

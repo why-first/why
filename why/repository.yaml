@@ -2,3 +2,5 @@ repository:
   alias: why-spec
   source: github:why-first/why
 linked: []
+tests:
+  - examples/**

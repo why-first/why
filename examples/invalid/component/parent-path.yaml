@@ -1,4 +1,4 @@
-# @verifies REQ-0016
+# @verifies REQ-0005
 # expect: does not match
 id: COMP-0001
 name: Index Maintenance

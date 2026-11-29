@@ -8,4 +8,4 @@
 
 - Run `mise install`, then `mise exec -- please sync --yes` to install the Git hooks. Keep the hooks enabled for commits and pushes.
 - Run `mise run verify` for the deterministic CI checks. Commit-message and CI reviews use Gemini.
-- Check local Markdown links and anchors and declare any linked repositories in `why/repositories.yaml`.
+- Check local Markdown links and anchors and declare any linked repositories in `why/repository.yaml`.
