@@ -1,0 +1,7 @@
+id: REQ-0021
+name: Verification Obligation
+description: >-
+  Every active requirement is cited by at least one test or carries a test_exemption that names the concrete reason, never both, and obsolete requirements are excluded.
+rationale: Each requirement is either proven by a test or has a stated reason why not.
+test_exemption: >-
+  Needs the test files and the requirements of a repository together; the citation rule of each repository checks it.

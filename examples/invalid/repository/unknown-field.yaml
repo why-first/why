@@ -1,5 +1,8 @@
-# verifies: REQ-0011
+# @verifies REQ-0011
+# expect: unknown properties
 repository:
   alias: handbook
   source: github:example-org/example-repo
 linked: []
+sources:
+- src/**

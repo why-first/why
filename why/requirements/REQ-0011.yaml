@@ -1,5 +1,5 @@
 id: REQ-0011
-name: Repository Declaration Shape
+name: Repository File Shape
 description: >-
-  A repository declaration has a repository entry and a linked list, and each entry has an alias and a source of the form github:<owner>/<name>.
-rationale: The declaration is the one place that says which repositories a repository may reference.
+  A repository describes itself in why/repository.yaml with a repository entry and a linked list, and each entry has an alias and a source of the form github:<owner>/<name>.
+rationale: The repository file is the one place that says which repositories a repository may reference.

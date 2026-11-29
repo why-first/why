@@ -1,4 +1,4 @@
-# verifies: REQ-0005
+# @verifies REQ-0005
 # expect: missing must_not
 id: COMP-0001
 name: Index Maintenance

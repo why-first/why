@@ -1,0 +1,9 @@
+# @verifies REQ-0018
+# expect: entries must be unique
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+tests:
+- src/test/**
+- src/test/**

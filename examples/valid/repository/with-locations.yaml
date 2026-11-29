@@ -1,0 +1,11 @@
+# @verifies REQ-0002, REQ-0018
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+code:
+- src/main/**
+- build.gradle.kts
+tests:
+- src/test/**
+- '**/*Test.kt'

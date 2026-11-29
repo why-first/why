@@ -1,4 +1,4 @@
-# verifies: REQ-0002, REQ-0006
+# @verifies REQ-0002, REQ-0006
 id: API-0001
 name: Search API
 version: 0

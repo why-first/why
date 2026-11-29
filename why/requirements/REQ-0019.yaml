@@ -1,0 +1,7 @@
+id: REQ-0019
+name: Declared Locations Are Authoritative
+description: >-
+  A tool that needs the location of code or tests uses the declared patterns and nothing else when the repository file lists them, and falls back to conventions, saying so, when it does not.
+rationale: An explicit declaration must never be overruled by a guess, and a guess must be recognizable as one.
+test_exemption: >-
+  The behavior belongs to the tools that read the repository file; the rules of the Why ruleset check it where they use the patterns.

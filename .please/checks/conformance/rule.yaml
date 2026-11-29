@@ -4,9 +4,9 @@ value: The examples show implementers what the specification allows and forbids,
 conditions:
   - statement: Every file in examples/valid/<kind> conforms to the schema of its kind.
     rationale: A valid example that fails shows that the schema or the example is wrong.
-  - statement: Every file in examples/invalid/<kind> violates the schema of its kind and the first expect comment appears in a reported violation.
+  - statement: Every file in examples/invalid/<kind> violates the schema of its kind and the expect comment appears in a reported violation.
     rationale: An invalid example must fail for the stated reason and not for another one.
-  - statement: Every active requirement is cited by an example through a verifies comment or carries a test_exemption, and every cited requirement exists.
+  - statement: Every active requirement is cited by an example through an @verifies marker or carries a test_exemption, and every cited requirement exists.
     rationale: Evidence stays traceable in both directions.
 success_criteria:
   - An accepted invalid example, a rejected valid example, an uncited requirement without exemption and a citation of an unknown requirement fail.

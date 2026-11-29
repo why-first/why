@@ -1,4 +1,4 @@
-# verifies: REQ-0003
+# @verifies REQ-0003
 # expect: unknown properties
 id: REQ-0001
 name: Accessible Navigation

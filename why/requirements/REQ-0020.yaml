@@ -1,0 +1,7 @@
+id: REQ-0020
+name: Test Citation Marker
+description: >-
+  A test cites a requirement with the marker @verifies followed by one or more unqualified requirement IDs on one line of a test file, wherever on the line the marker stands.
+rationale: A marker that does not depend on comment syntax works in every language and tells a citation from a mere mention.
+test_exemption: >-
+  Applies to the test files of each repository, which no example can hold; the citation rule of each repository reads the marker, and the examples of this repository use the same marker.

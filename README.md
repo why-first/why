@@ -21,4 +21,4 @@ Why describes the present state and the agreed specification. Keep future propos
 
 ## Layout
 
-The [Why specification](spec/README.md) defines the artifact schemas, the cross-repository references and the repository declaration. A repository keeps its Why in a `why/` folder. The [Why of the specification](why/README.md) records what the specification guarantees, and the [conformance examples](examples) show valid and invalid artifacts of every kind.
+The [Why specification](spec/README.md) defines the artifact schemas, the cross-repository references, the repository file with the locations of code and tests, and the test citations. A repository keeps its Why in a `why/` folder. The [Why of the specification](why/README.md) records what the specification guarantees, and the [conformance examples](examples) show valid and invalid artifacts of every kind.

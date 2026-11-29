@@ -1,4 +1,4 @@
-# verifies: REQ-0015
+# @verifies REQ-0015
 id: DEC-0002
 name: Semantic Versions
 context: Plain integers did not express the kind of change.

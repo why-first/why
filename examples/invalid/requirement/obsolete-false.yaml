@@ -1,4 +1,4 @@
-# verifies: REQ-0014
+# @verifies REQ-0014
 # expect: must equal
 id: REQ-0001
 name: Legacy Export

@@ -1,0 +1,5 @@
+id: REQ-0018
+name: Code and Test Locations
+description: >-
+  The repository file may list code and tests, each with at least one glob pattern that is relative to the repository root, neither absolute nor containing a parent segment.
+rationale: Declared locations make the verification of components and test citations independent of the language and layout of a repository.

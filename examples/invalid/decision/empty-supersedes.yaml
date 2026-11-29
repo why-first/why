@@ -1,4 +1,4 @@
-# verifies: REQ-0015
+# @verifies REQ-0015
 # expect: requires at least 1 entries
 id: DEC-0002
 name: Semantic Versions

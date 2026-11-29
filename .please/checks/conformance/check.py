@@ -6,13 +6,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-KINDS = ("requirement", "decision", "component", "contract-index", "repositories")
+KINDS = ("requirement", "decision", "component", "contract-index", "repository")
 JSON_TYPES = {"object": dict, "array": list, "string": str, "boolean": bool}
 SCHEMA_KEYWORDS = frozenset(
     ["$schema", "$defs", "$ref", "title", "description", "examples", "type", "required", "properties",
      "additionalProperties", "items", "minItems", "uniqueItems", "minLength", "pattern", "const", "minimum"]
 )
-COMMENT = re.compile(r"^# (verifies|expect): (.+)$", re.MULTILINE)
+VERIFIES = re.compile(r"@verifies\s+((?:REQ-[0-9]{4}[,\s]*)+)")
+EXPECT = re.compile(r"^# expect: (.+)$", re.MULTILINE)
 
 
 def unique_keys(pairs):
@@ -91,10 +92,8 @@ class Schemas:
 
 
 def comments(path):
-    found = {"verifies": [], "expect": []}
-    for key, text in COMMENT.findall(path.read_text(encoding="utf-8")):
-        found[key].append(text.strip())
-    return found
+    text = path.read_text(encoding="utf-8")
+    return {"verifies": VERIFIES.findall(text), "expect": [line.strip() for line in EXPECT.findall(text)]}
 
 
 def check_examples(root, schemas, errors, cited):

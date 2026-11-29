@@ -1,4 +1,4 @@
-# verifies: REQ-0002, REQ-0003
+# @verifies REQ-0002, REQ-0003
 id: REQ-0001
 name: Accessible Navigation
 description: Every page must be reachable using a keyboard.

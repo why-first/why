@@ -1,4 +1,4 @@
-# verifies: REQ-0011
+# @verifies REQ-0011
 # expect: missing linked
 repository:
   alias: handbook

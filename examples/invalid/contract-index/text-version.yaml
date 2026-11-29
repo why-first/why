@@ -1,4 +1,4 @@
-# verifies: REQ-0006
+# @verifies REQ-0006
 # expect: expected integer
 id: API-0001
 name: Search API

@@ -1,0 +1,7 @@
+# @verifies REQ-0018
+# expect: requires at least 1 entries
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+code: []

@@ -1,4 +1,4 @@
-# verifies: REQ-0006
+# @verifies REQ-0006
 id: API-0002
 name: Index API
 version: 1

@@ -1,0 +1,8 @@
+# @verifies REQ-0018
+# expect: does not match
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+tests:
+- /src/test/**

@@ -1,0 +1,6 @@
+# @verifies REQ-0011
+# expect: does not match
+repository:
+  alias: Handbook
+  source: github:example-org/example-repo
+linked: []

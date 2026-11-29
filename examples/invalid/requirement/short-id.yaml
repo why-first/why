@@ -1,4 +1,4 @@
-# verifies: REQ-0007
+# @verifies REQ-0007
 # expect: does not match
 id: REQ-1
 name: Accessible Navigation
