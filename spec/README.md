@@ -27,7 +27,7 @@ The [reference schema](reference.schema.json) defines the syntax and the typed r
 
 ## Repository file
 
-Use `why/repository.yaml` and the [repository file schema](repository.schema.json). The `repository` entry identifies the current repository. The `linked` list declares the other repositories it references and can be empty. The optional `code` and `tests` lists say where the product code and the tests live.
+Use `why/repository.yaml` and the [repository file schema](repository.schema.json). The `repository` entry identifies the current repository. The `linked` list declares the other repositories it references and can be empty. The optional `code`, `tests` and `docs` lists say where the product code, the tests and the documentation live.
 
 ```yaml
 repository:
@@ -40,17 +40,22 @@ code:
   - src/main/**
 tests:
   - src/test/**
+docs:
+  - README.md
+  - docs/**
 ```
 
 An alias starts with a lowercase ASCII letter and may contain lowercase ASCII letters, digits and hyphens. Each alias is unique across `repository` and `linked` in one file, and it denotes the same repository in every repository file in the group. This lets a group retain an alias when it updates a source after a repository rename.
 
 A source has the form `<ecosystem>:<owner>/<name>`. The defined ecosystem is `github`, whose repository URL is `https://github.com/<owner>/<name>`. A Markdown link into a linked repository uses that URL as its base. For example, a file link for the `shared` entry above can use `https://github.com/example-org/shared-material/blob/main/why/decisions/DEC-0001.yaml` when the intended revision is `main`.
 
-### Code and test locations
+### Code, test and documentation locations
 
-`code` and `tests` are lists of glob patterns relative to the repository root, written with forward slashes. `**` matches any number of directories, `*` matches any characters within one path segment and `?` matches one character within one segment. A pattern is neither absolute nor contains a `..` segment. Each list has at least one pattern when present.
+`code`, `tests` and `docs` are lists of glob patterns relative to the repository root, written with forward slashes. `**` matches any number of directories, `*` matches any characters within one path segment and `?` matches one character within one segment. A pattern is neither absolute nor contains a `..` segment. Each list has at least one pattern when present.
 
-When a list is present it is authoritative: a tool that needs to know where the code or the tests are uses these patterns and nothing else. When it is absent, a tool may fall back to conventions, such as a test directory or a test file name, and says that it did. Conventions do not carry over between languages, so set both lists in every repository that has components or tests.
+When a list is present it is authoritative: a tool that needs to know where the code or the tests are uses these patterns and nothing else. When it is absent, a tool may fall back to conventions, such as a test directory or a test file name, and says that it did. Conventions do not carry over between languages, so set `code` and `tests` in every repository that has components or tests.
+
+`docs` lists the Markdown files that explain the product to readers, such as guides, architecture descriptions and principles. Tools may index exactly these files for search, so list what helps a reader or an agent do the work and leave out generated, vendored or historical files. A repository without `docs` has none: tools do not guess.
 
 ## Test citations
 

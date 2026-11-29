@@ -1,0 +1,7 @@
+id: REQ-0023
+name: Missing Documentation Means None
+description: >-
+  A repository file without docs declares no documentation, and a tool does not look for documentation by convention.
+rationale: An explicit list keeps the indexed material intentional and the results free of files nobody chose.
+test_exemption: >-
+  Applies to the tools that read the repository file, which no example can hold; each tool that indexes documentation follows it.

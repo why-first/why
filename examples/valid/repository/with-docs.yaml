@@ -1,0 +1,8 @@
+# @verifies REQ-0002, REQ-0022
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+docs:
+- README.md
+- docs/**

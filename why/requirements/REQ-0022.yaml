@@ -1,0 +1,5 @@
+id: REQ-0022
+name: Documentation Locations
+description: >-
+  The repository file may list docs with at least one glob pattern that is relative to the repository root, neither absolute nor containing a parent segment.
+rationale: Declared documentation lets tools offer exactly the files that help readers and agents.
