@@ -1,0 +1,5 @@
+id: REQ-0024
+name: Contract Resources
+description: >-
+  A contract may list additional files that belong to it as resources, each a path relative to the contract index, without duplicates.
+rationale: Normative material such as test vectors is part of the interface, so tools must be able to find it from the index.

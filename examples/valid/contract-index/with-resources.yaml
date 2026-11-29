@@ -1,0 +1,14 @@
+# @verifies REQ-0024
+id: API-0003
+name: Digest API
+version: 1
+contracts:
+- id: CON-0003
+  name: Digest
+  document: digest.md
+  schema: digest.schema.json
+  resources:
+  - vectors.json
+  - fixtures/input.yaml
+  requirements:
+  - REQ-0001

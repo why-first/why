@@ -1,0 +1,12 @@
+# @verifies REQ-0024
+# expect: requires at least 1 entries
+id: API-0001
+name: Digest API
+version: 1
+contracts:
+- id: CON-0001
+  name: Digest
+  document: digest.md
+  resources: []
+  requirements:
+  - REQ-0001
