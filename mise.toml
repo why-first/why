@@ -3,6 +3,7 @@ include = [
   "git::https://github.com/christianpflugradt/repository-catalog.git//rulesets/security/mise.toml?ref=356256b67beed2419a0691611bb71aa3736c326e",
   "git::https://github.com/christianpflugradt/repository-catalog.git//rulesets/open-source-software/mise.toml?ref=356256b67beed2419a0691611bb71aa3736c326e",
   "git::https://github.com/christianpflugradt/repository-catalog.git//rulesets/why/mise.toml?ref=c8bb0583946c7303362f3e33a0ad9569c9fe3443",
+  "git::https://github.com/christianpflugradt/repository-catalog.git//rulesets/python/mise.toml?ref=8dc23000cba1d6c4c12ad0d8d5d3de2f40ddb32d",
 ]
 
 [tools]
@@ -10,8 +11,11 @@ include = [
 python = "3.15.2"
 
 [tasks.format]
-description = "Format shell scripts"
-run = "shfmt -w ."
+description = "Format Python and shell sources"
+run = [
+  "git ls-files -z '*.py' | xargs -0 ruff format",
+  "git ls-files -z '*.sh' | xargs -0 -r shfmt -w",
+]
 
 [tasks.verify]
 description = "Run the deterministic checks used by CI"

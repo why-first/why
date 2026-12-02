@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 
-def main():
+def main() -> int:
     suite = unittest.TestSuite()
     for directory in filter(Path.is_dir, sorted((Path.cwd() / ".please/checks").iterdir())):
         suite.addTests(unittest.TestLoader().discover(str(directory), "test_*.py", top_level_dir=str(directory)))
