@@ -49,7 +49,7 @@ PARSE_ERROR = "{path}: expected a single YAML document with unique mapping keys"
 
 def run_yq(paths: list[Path]) -> subprocess.CompletedProcess[bytes]:
     # A constructed object would merge duplicate mapping keys silently; an array keeps them for unique_keys.
-    return subprocess.run(["yq", "-o=json", "-I=0", "[filename, .]", *map(str, paths)], capture_output=True, check=False)  # noqa: S603
+    return subprocess.run(["yq", "-o=json", "-I=0", "[filename, .]", *map(str, paths)], capture_output=True, check=False)
 
 
 def load_yaml_files(paths: list[Path]) -> dict[Path, Json]:

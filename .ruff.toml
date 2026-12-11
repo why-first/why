@@ -11,8 +11,8 @@ ignore = [
 ]
 
 [lint.per-file-ignores]
-# The rule reports its verdict on stdout and stderr; it calls the pinned yq executable from PATH with controlled arguments.
-".please/checks/conformance/check.py" = ["T201", "S607"]
+# The rule reports its verdict on stdout and stderr; it calls the pinned yq executable from PATH with controlled arguments and the repository's own file paths.
+".please/checks/conformance/check.py" = ["T201", "S603", "S607"]
 # The rule runner reports unexpected failures as technical errors on stderr with exit status 2.
 ".please/checks/python-tests/run.py" = ["T201", "BLE001"]
 # The tests use the standard library's unittest assertions and run the check with the current interpreter.
