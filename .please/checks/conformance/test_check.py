@@ -77,6 +77,20 @@ class ConformanceTest(unittest.TestCase):
         self.write("examples/valid/requirement/bad.yaml", "id: [\n")
         self.assertEqual(self.run_check().returncode, 2)
 
+    def test_unparsable_yaml_among_valid_files_names_the_file(self) -> None:
+        self.write("examples/valid/requirement/ok.yaml", REQUIREMENT)
+        self.write("examples/valid/requirement/bad.yaml", "id: [\n")
+        result = self.run_check()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("bad.yaml: yq could not parse YAML", result.stderr)
+
+    def test_duplicate_key_among_valid_files_names_the_file(self) -> None:
+        self.write("examples/valid/requirement/ok.yaml", REQUIREMENT)
+        self.write("examples/valid/requirement/dup.yaml", REQUIREMENT + "name: Again\n")
+        result = self.run_check()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("dup.yaml: expected a single YAML document with unique mapping keys", result.stderr)
+
     def test_unsupported_schema_keyword_is_an_error(self) -> None:
         schema = self.root / "spec" / "requirement.schema.json"
         _ = schema.write_text(schema.read_text(encoding="utf-8").replace('"minLength": 1', '"maxLength": 5', 1), encoding="utf-8")

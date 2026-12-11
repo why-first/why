@@ -44,16 +44,40 @@ def unique_keys(pairs: list[tuple[str, Json]]) -> dict[str, Json]:
     return result
 
 
-def load_yaml(path: Path) -> Json:
-    result = subprocess.run(["yq", "-o=json", "-I=0", ".", "-"], input=path.read_bytes(), capture_output=True, check=False)
+PARSE_ERROR = "{path}: expected a single YAML document with unique mapping keys"
+
+
+def run_yq(paths: list[Path]) -> subprocess.CompletedProcess[bytes]:
+    # A constructed object would merge duplicate mapping keys silently; an array keeps them for unique_keys.
+    return subprocess.run(["yq", "-o=json", "-I=0", "[filename, .]", *map(str, paths)], capture_output=True, check=False)  # noqa: S603
+
+
+def load_yaml_files(paths: list[Path]) -> dict[Path, Json]:
+    if not paths:
+        return {}
+    result = run_yq(paths)
     if result.returncode:
-        message = f"{path}: yq could not parse YAML"
+        for path in paths:
+            if run_yq([path]).returncode:
+                message = f"{path}: yq could not parse YAML"
+                raise RuntimeError(message)
+        message = "yq could not parse YAML"
         raise RuntimeError(message)
-    try:
-        return cast("Json", json.loads(result.stdout, object_pairs_hook=unique_keys))
-    except ValueError:
-        message = f"{path}: expected a single YAML document with unique mapping keys"
-        raise ValueError(message) from None
+    documents: dict[Path, Json] = {}
+    duplicated: set[Path] = set()
+    for line in result.stdout.decode("utf-8").splitlines():
+        name = Path(cast("str", as_list(cast("Json", json.loads(line)))[0]))
+        try:
+            document = as_list(cast("Json", json.loads(line, object_pairs_hook=unique_keys)))[1]
+        except ValueError:
+            raise ValueError(PARSE_ERROR.format(path=name)) from None
+        if name in documents:
+            duplicated.add(name)
+        documents[name] = document
+    for path in paths:
+        if path in duplicated or path not in documents:
+            raise ValueError(PARSE_ERROR.format(path=path))
+    return documents
 
 
 def as_object(value: Json) -> dict[str, Json]:
@@ -158,34 +182,47 @@ def comments(path: Path) -> dict[str, list[str]]:
     return {"verifies": verifies, "expect": expect}
 
 
-def check_examples(root: Path, schemas: Schemas, errors: list[str], cited: set[str]) -> int:
+def example_paths(root: Path) -> dict[tuple[str, str], list[Path]]:
+    return {
+        (expectation, kind): sorted((root / "examples" / expectation / kind).glob("*.yaml"))
+        for expectation in ("valid", "invalid")
+        for kind in KINDS
+    }
+
+
+def requirement_paths(root: Path) -> list[Path]:
+    return sorted((root / "why" / "requirements").glob("REQ-*.yaml"))
+
+
+def check_examples(
+    examples: dict[tuple[str, str], list[Path]], documents: dict[Path, Json], schemas: Schemas, errors: list[str], cited: set[str]
+) -> int:
     count = 0
-    for expectation in ("valid", "invalid"):
-        for kind in KINDS:
-            for path in sorted((root / "examples" / expectation / kind).glob("*.yaml")):
-                count += 1
-                found = comments(path)
-                for line in found["verifies"]:
-                    cited.update(re.findall(r"REQ-[0-9]{4}", line))
-                violations: list[str] = []
-                schema = schemas.get(kind)
-                schemas.validate(schema, load_yaml(path), path.stem, violations, schema)
-                if expectation == "valid" and violations:
-                    errors.append(f"{path}: valid example is rejected: {violations[0]}")
-                if expectation == "invalid":
-                    if not violations:
-                        errors.append(f"{path}: invalid example is accepted")
-                    elif not found["expect"]:
-                        errors.append(f"{path}: invalid example lacks an expect comment")
-                    elif not any(found["expect"][0] in v for v in violations):
-                        errors.append(f"{path}: expected {found['expect'][0]!r}, got {violations}")
+    for (expectation, kind), paths in examples.items():
+        for path in paths:
+            count += 1
+            found = comments(path)
+            for line in found["verifies"]:
+                cited.update(re.findall(r"REQ-[0-9]{4}", line))
+            violations: list[str] = []
+            schema = schemas.get(kind)
+            schemas.validate(schema, documents[path], path.stem, violations, schema)
+            if expectation == "valid" and violations:
+                errors.append(f"{path}: valid example is rejected: {violations[0]}")
+            if expectation == "invalid":
+                if not violations:
+                    errors.append(f"{path}: invalid example is accepted")
+                elif not found["expect"]:
+                    errors.append(f"{path}: invalid example lacks an expect comment")
+                elif not any(found["expect"][0] in v for v in violations):
+                    errors.append(f"{path}: expected {found['expect'][0]!r}, got {violations}")
     return count
 
 
-def check_citations(root: Path, cited: set[str], errors: list[str]) -> int:
+def check_citations(paths: list[Path], documents: dict[Path, Json], cited: set[str], errors: list[str]) -> int:
     known: set[str] = set()
-    for path in sorted((root / "why" / "requirements").glob("REQ-*.yaml")):
-        requirement = as_object(load_yaml(path))
+    for path in paths:
+        requirement = as_object(documents[path])
         identifier = str(requirement["id"])
         known.add(identifier)
         if identifier not in cited and not requirement.get("test_exemption") and not requirement.get("obsolete"):
@@ -199,8 +236,11 @@ def main() -> int:
     errors: list[str] = []
     cited: set[str] = set()
     try:
-        examples = check_examples(root, Schemas(root / "spec"), errors, cited)
-        requirements = check_citations(root, cited, errors)
+        examples = example_paths(root)
+        requirements = requirement_paths(root)
+        documents = load_yaml_files([path for paths in examples.values() for path in paths] + requirements)
+        example_count = check_examples(examples, documents, Schemas(root / "spec"), errors, cited)
+        requirement_count = check_citations(requirements, documents, cited, errors)
     except FileNotFoundError as error:
         print(f"ERROR: missing file or tool: {cast('str', error.filename)}", file=sys.stderr)
         return 2
@@ -211,7 +251,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {examples} examples, {requirements} requirements")
+    print(f"PASS: {example_count} examples, {requirement_count} requirements")
     return 0
 
 
