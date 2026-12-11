@@ -1,5 +1,5 @@
 id = "python-tests"
-version = "1.0"
+version = "1.1"
 name = "Python tests"
 description = "Python tests of the local rules pass"
 enabled = true
@@ -8,3 +8,10 @@ run_at = ["pre-push", "check"]
 [check]
 command = "python3 -B @rule/run.py"
 timeout_seconds = 300
+
+[check.trigger]
+changed_files = [
+  ".please/checks/**",
+  "spec/**",
+  "mise.toml",
+]
