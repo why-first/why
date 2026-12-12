@@ -1,5 +1,7 @@
 # Why
 
+[![build](https://github.com/why-first/why/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/why-first/why/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache%202.0-3949ab.svg)](https://opensource.org/licenses/Apache-2.0)
+
 **What and how are in the code. Y is not.**
 
 Why keeps the reasons next to the code: requirements, decisions and components as structured files in the repository, for people and coding agents alike.
