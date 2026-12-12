@@ -1,0 +1,7 @@
+# @verifies REQ-0025
+# expect: must be at least 1
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+hub_degree: 0

@@ -1,0 +1,6 @@
+# @verifies REQ-0025
+repository:
+  alias: handbook
+  source: github:example-org/example-repo
+linked: []
+hub_degree: 15

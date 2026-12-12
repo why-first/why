@@ -1,0 +1,5 @@
+id: REQ-0025
+name: Hub Degree
+description: >-
+  The repository file may set hub_degree to a positive integer, the number of relations beyond which a tool treats an artifact as a hub; without it each tool uses its own default.
+rationale: The size at which a component stops being specific differs between repositories, so a repository can say where its hubs begin instead of every tool guessing one value for all.

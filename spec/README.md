@@ -27,7 +27,7 @@ The [reference schema](reference.schema.json) defines the syntax and the typed r
 
 ## Repository file
 
-Use `why/repository.yaml` and the [repository file schema](repository.schema.json). The `repository` entry identifies the current repository. The `linked` list declares the other repositories it references and can be empty. The optional `code`, `tests` and `docs` lists say where the product code, the tests and the documentation live.
+Use `why/repository.yaml` and the [repository file schema](repository.schema.json). The `repository` entry identifies the current repository. The `linked` list declares the other repositories it references and can be empty. The optional `code`, `tests` and `docs` lists say where the product code, the tests and the documentation live, and the optional `hub_degree` where hubs begin.
 
 ```yaml
 repository:
@@ -56,6 +56,14 @@ A source has the form `<ecosystem>:<owner>/<name>`. The defined ecosystem is `gi
 When a list is present it is authoritative: a tool that needs to know where the code or the tests are uses these patterns and nothing else. When it is absent, a tool may fall back to conventions, such as a test directory or a test file name, and says that it did. Conventions do not carry over between languages, so set `code` and `tests` in every repository that has components or tests.
 
 `docs` lists the Markdown files that explain the product to readers, such as guides, architecture descriptions and principles. Tools may index exactly these files for search, so list what helps a reader or an agent do the work and leave out generated, vendored or historical files. A repository without `docs` has none: tools do not guess.
+
+### Hubs
+
+A component that realizes many requirements, or a contract that many requirements specify, relates to so many artifacts that listing them all buries what matters for one change. `hub_degree` is the number of relations beyond which a tool treats an artifact as such a hub and lists its relations in a summary instead of in full. It is a positive integer. A repository with many mid-sized components sets it lower so that a tool still narrows down; when it is absent, each tool uses its own default.
+
+```yaml
+hub_degree: 15
+```
 
 ## Test citations
 
