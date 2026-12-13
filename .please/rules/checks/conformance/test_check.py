@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import final, override
 
 CHECK = Path(__file__).with_name("check.py").resolve()
-STANDARD = CHECK.parents[3] / "spec"
+STANDARD = CHECK.parents[4] / "spec"
 REQUIREMENT = "id: REQ-0001\nname: Name\ndescription: A condition.\nrationale: A reason.\n"
 
 

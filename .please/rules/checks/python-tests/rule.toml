@@ -1,3 +1,6 @@
+kind = "please-behave/rule"
+format = 2
+
 id = "python-tests"
 version = "1.1"
 name = "Python tests"
@@ -11,7 +14,7 @@ timeout_seconds = 300
 
 [check.trigger]
 changed_files = [
-  ".please/checks/**",
+  ".please/rules/checks/**",
   "spec/**",
   "mise.toml",
 ]

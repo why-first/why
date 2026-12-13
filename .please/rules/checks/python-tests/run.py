@@ -7,7 +7,7 @@ from pathlib import Path
 
 def main() -> int:
     suite = unittest.TestSuite()
-    for directory in filter(Path.is_dir, sorted((Path.cwd() / ".please/checks").iterdir())):
+    for directory in filter(Path.is_dir, sorted((Path.cwd() / ".please/rules/checks").iterdir())):
         suite.addTests(unittest.TestLoader().discover(str(directory), "test_*.py", top_level_dir=str(directory)))
     return 0 if unittest.TextTestRunner().run(suite).wasSuccessful() else 1
 
