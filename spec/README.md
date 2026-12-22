@@ -7,11 +7,21 @@ A repository keeps its Why in `why/`. The artifacts record agreed requirements, 
 | Artifact | Location | Purpose |
 |---|---|---|
 | [Requirement](requirement.schema.json) | `why/requirements/REQ-NNNN.yaml` | State one binding, verifiable condition and explain why it matters. Cite the decisions that shaped it, and use `obsolete: true` to retain a historical requirement. A repository may define its own `area` categories. Use `test_exemption` to explain why no automated test cites the requirement, see [test citations](#test-citations). |
-| [Decision](decision.schema.json) | `why/decisions/DEC-NNNN.yaml` | Record a deliberate choice with its context and rationale. When a later decision replaces one, cite the earlier decision in `supersedes` and retain it for traceability. |
+| [Decision](decision.schema.json) | `why/decisions/DEC-NNNN.yaml` | Record a deliberate choice with its context and rationale. List earlier decisions that it replaces in `supersedes` and retain them for traceability, see [keeping artifacts current](#keeping-artifacts-current). |
 | [Component](component.schema.json) | `why/components/COMP-NNNN.yaml` | Record one implementation responsibility, its boundaries, its files and its dependencies. Use paths relative to the repository root and assign each file matched by the `code` patterns of the repository file to exactly one component. Cite the requirements the component implements. |
-| [Contract index](contract-index.schema.json) | `why/contracts/<interface>/api.yaml` | Record an interface and its compatibility version. Each contract entry has its own ID, a document and the requirements it specifies. An entry may also point to a structural schema and list further files that belong to the contract, such as normative test vectors, as resources. Document, schema and resource paths are relative to the index. |
+| [Contract index](contract-index.schema.json) | `why/contracts/<interface>/api.yaml` | Record an interface and its compatibility version. Each contract entry has its own ID, a document and the requirements it specifies. An entry may also point to a structural schema, or name in `forwards` the contract whose payload it passes on, and list further files that belong to the contract, such as normative test vectors, as resources. Document, schema and resource paths are relative to the index. |
 
 Assign permanent IDs within each repository and never reuse them. Requirement, decision and component filenames match their IDs. An API index has an `API-NNNN` ID, and each of its contract entries has a repository-wide unique `CON-NNNN` ID. In all five prefixes, `NNNN` is four decimal digits.
+
+## Keeping artifacts current
+
+Artifacts are read for years. Five rules keep them current and short.
+
+1. **Supersession is complete.** A decision listed in `supersedes` is replaced in full and no longer binds. When only a part of it changes, the new decision, or several new decisions together, restate everything of the old one that still holds. The replaced decision stays unchanged for traceability. Do not write that a decision "amends" another or "supersedes only" a part of it: a reader would need both to know what holds.
+2. **What binds cites what binds.** Active requirements, components and contract documents do not cite a replaced decision. Decisions may, because their context tells the history. Obsolete requirements are excluded.
+3. **A requirement stays short.** The `description` of an active requirement has at most 300 words, counted as parts separated by whitespace. This is an upper limit and not a goal. Several conditions become several requirements, and exact wording, layout and example values belong in tests, fixtures or contract documents.
+4. **A forwarded contract names its owner.** When a component passes the payload of a contract on unchanged, its contract entry names that contract in `forwards`, which means that the referenced contract defines the payload. The contract document then describes only what differs, such as address, access and errors. An entry has either `forwards` or `schema`: an interface that changes the payload defines its own schema.
+5. **Artifacts state what holds now.** Artifacts and contract documents contain no references to issues or pull requests, no open questions and no announcements. Those belong in the issue tracker, and plans live outside `why/` and end when they are carried out. A date or state that is itself part of the subject, such as a deadline in a policy, is not meant.
 
 ## Artifact references
 

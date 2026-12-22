@@ -97,6 +97,24 @@ class ConformanceTest(unittest.TestCase):
         self.write("examples/valid/requirement/ok.yaml", REQUIREMENT)
         self.assertEqual(self.run_check().returncode, 2)
 
+    def test_excluded_properties_cannot_be_combined(self) -> None:
+        self.write(
+            "examples/valid/contract-index/both.yaml",
+            """id: API-0001
+name: N
+version: 1
+contracts:
+- id: CON-0001
+  name: N
+  document: d.md
+  schema: s.json
+  forwards: CON-0002
+  requirements:
+  - REQ-0001
+""",
+        )
+        self.assertIn("cannot combine forwards and schema", self.run_check().stderr)
+
 
 if __name__ == "__main__":
     _ = unittest.main()

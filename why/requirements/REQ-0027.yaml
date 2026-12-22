@@ -1,0 +1,7 @@
+id: REQ-0027
+name: Requirement Length
+description: >-
+  The description of an active requirement has at most 300 words, counted as parts separated by whitespace.
+rationale: A short requirement states one condition that can be read and verified as a whole.
+test_exemption: >-
+  No schema can count words; the why-upkeep rule of the Why ruleset checks it in each repository.

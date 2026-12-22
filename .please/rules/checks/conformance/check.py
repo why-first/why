@@ -30,6 +30,7 @@ SCHEMA_KEYWORDS = frozenset(
         "pattern",
         "const",
         "minimum",
+        "not",
     ]
 )
 VERIFIES = re.compile(r"@verifies\s+((?:REQ-[0-9]{4}[,\s]*)+)")
@@ -147,6 +148,8 @@ class Schemas:
         errors.extend(f"{location}: missing {key}" for key in sorted(required - value.keys()))
         if schema.get("additionalProperties") is False and value.keys() - properties.keys():
             errors.append(f"{location}: contains unknown properties")
+        if "not" in schema:
+            check_exclusion(as_object(schema["not"]), value, location, errors)
         for key, property_schema in properties.items():
             if key in value:
                 self.validate(as_object(property_schema), value[key], f"{location}.{key}", errors, root)
@@ -159,6 +162,15 @@ class Schemas:
             errors.append(f"{location}: entries must be unique")
         for index, item in enumerate(value):
             self.validate(as_object(schema["items"]), item, f"{location}[{index}]", errors, root)
+
+
+def check_exclusion(excluded: dict[str, Json], value: dict[str, Json], location: str, errors: list[str]) -> None:
+    if excluded.keys() != {"required"}:
+        message = "not supports only required"
+        raise ValueError(message)
+    names = [name for name in as_list(excluded["required"]) if isinstance(name, str)]
+    if all(name in value for name in names):
+        errors.append(f"{location}: cannot combine {' and '.join(names)}")
 
 
 def matches_type(kind: str, value: Json) -> bool:

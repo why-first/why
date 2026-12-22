@@ -1,0 +1,7 @@
+id: REQ-0029
+name: Present State Only
+description: >-
+  Artifacts and contract documents contain no references to issues or pull requests, no open questions and no announcements.
+rationale: Such statements become false without anyone noticing.
+test_exemption: >-
+  Needs the artifacts and contract documents of a repository; the why-upkeep rule of the Why ruleset checks the references, and open questions and announcements are left to review, in each repository.

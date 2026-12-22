@@ -1,0 +1,7 @@
+id: REQ-0026
+name: Citations of Replaced Decisions
+description: >-
+  Active requirements, components and contract documents do not cite a replaced decision, while decisions may cite it.
+rationale: Whatever binds must not rest on a choice that no longer does.
+test_exemption: >-
+  Needs all artifacts of a repository together; the why-upkeep rule of the Why ruleset checks it in each repository.

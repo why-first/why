@@ -1,5 +1,5 @@
 id: REQ-0015
 name: Supersession
 description: >-
-  A decision that replaces earlier decisions lists them in supersedes, which holds at least one entry, and the earlier decisions remain unchanged.
-rationale: History stays traceable while the current decision is clear.
+  A decision that replaces earlier decisions lists them in supersedes, which holds at least one entry, and replaces them in full: everything of them that still holds is restated by the new decisions, and the earlier decisions remain unchanged and no longer bind.
+rationale: History stays traceable, and a reader knows what holds without combining several decisions.

@@ -1,0 +1,5 @@
+id: REQ-0028
+name: Forwarded Contracts
+description: >-
+  A contract may name in forwards the contract that defines a payload it passes on unchanged, and a contract with forwards has no schema.
+rationale: A payload defined in one place cannot drift from a copy of it.

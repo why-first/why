@@ -1,0 +1,13 @@
+# @verifies REQ-0028
+# expect: cannot combine forwards and schema
+id: API-0004
+name: Gateway API
+version: 1
+contracts:
+- id: CON-0004
+  name: Forwarded Digest
+  document: digest.md
+  forwards: CON-0003
+  schema: digest.schema.json
+  requirements:
+  - REQ-0001
