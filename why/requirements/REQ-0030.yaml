@@ -1,0 +1,7 @@
+id: REQ-0030
+name: Decision Length
+description: >-
+  The context, decision and rationale of a decision that is not replaced have together at most 600 words, counted as parts separated by whitespace.
+rationale: A decision that records one choice can be read and replaced as a whole.
+test_exemption: >-
+  No schema can count words; the why-upkeep rule of the Why ruleset checks it in each repository.

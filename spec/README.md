@@ -19,7 +19,15 @@ Artifacts are read for years. Five rules keep them current and short.
 
 1. **Supersession is complete.** A decision listed in `supersedes` is replaced in full and no longer binds. When only a part of it changes, the new decision, or several new decisions together, restate everything of the old one that still holds. The replaced decision stays unchanged for traceability. Do not write that a decision "amends" another or "supersedes only" a part of it: a reader would need both to know what holds.
 2. **What binds cites what binds.** Active requirements, components and contract documents do not cite a replaced decision. Decisions may, because their context tells the history. Obsolete requirements are excluded.
-3. **A requirement stays short.** The `description` of an active requirement has at most 300 words, counted as parts separated by whitespace. This is an upper limit and not a goal. Several conditions become several requirements, and exact wording, layout and example values belong in tests, fixtures or contract documents.
+3. **An artifact describes one thing.** Each kind that binds has an upper limit of words, counted as parts separated by whitespace:
+
+   | Artifact | Counted fields | Limit |
+   |---|---|---|
+   | Active requirement | `description` | 300 |
+   | Decision that is not replaced | `context`, `decision` and `rationale` together | 600 |
+   | Component | `purpose`, `scope`, `out_of_scope` and `must_not` together | 300 |
+
+   Obsolete requirements and replaced decisions do not count. A limit is a reason to check and not a goal. Do not rephrase an artifact that exceeds it to get below it. Check honestly whether it holds more than one requirement, decision or responsibility, and then split it. If it is one thing, check whether details belong in a contract or a test or can be dropped. Exact wording, layout and example values belong in tests, fixtures or contract documents. Contracts have no size limit: completeness comes before brevity, and a contract is never split because of its length.
 4. **A forwarded contract names its owner.** When a component passes the payload of a contract on unchanged, its contract entry names that contract in `forwards`, which means that the referenced contract defines the payload. The contract document then describes only what differs, such as address, access and errors. An entry has either `forwards` or `schema`: an interface that changes the payload defines its own schema.
 5. **Artifacts state what holds now.** Artifacts and contract documents contain no references to issues or pull requests, no open questions and no announcements. Those belong in the issue tracker, and plans live outside `why/` and end when they are carried out. A date or state that is itself part of the subject, such as a deadline in a policy, is not meant.
 

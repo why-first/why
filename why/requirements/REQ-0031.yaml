@@ -1,0 +1,7 @@
+id: REQ-0031
+name: Component Length
+description: >-
+  The purpose, scope, out_of_scope and must_not of a component have together at most 300 words, counted as parts separated by whitespace.
+rationale: A component that describes one responsibility keeps its boundaries readable.
+test_exemption: >-
+  No schema can count words; the why-upkeep rule of the Why ruleset checks it in each repository.
