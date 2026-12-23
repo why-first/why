@@ -40,7 +40,7 @@ target = "LICENSE"
 [[imports]]
 git = "https://github.com/why-first/why-rules.git"
 path = "rulesets/why"
-ref = "fc6cc3647372822c7c58675f2b90df5fb895b8f1"
+ref = "1e90a732737d4dc781223416f0f222bd3468cf9c"
 
 [[imports]]
 git = "https://github.com/christianpflugradt/repository-catalog.git"
